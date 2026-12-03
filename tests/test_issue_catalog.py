@@ -235,3 +235,73 @@ def test_catalog_advertises_raw_and_anomalous_wind_independently(
     )
     assert enriched["capabilities"]["wind850_mean"] is True
     assert enriched["capabilities"]["wind850_anomaly"] is True
+
+
+def _synthetic_issue(public_root: Path, source_id: str, issue_id: str, pdf: bool) -> dict:
+    """Write a minimal 100-member forecast (and optionally its PDF) under public_root."""
+
+    pdf_relative = f"downloads/{source_id}/{issue_id}/report.pdf"
+    downloads: dict = {}
+    if pdf:
+        pdf_path = public_root / pdf_relative
+        pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        pdf_path.write_bytes(b"%PDF-1.4 synthetic\n")
+        downloads = {
+            "india_pdf": pdf_relative,
+            "india_pdf_sha256": hashlib.sha256(pdf_path.read_bytes()).hexdigest(),
+        }
+    initialization = f"{issue_id[:4]}-{issue_id[4:6]}-{issue_id[6:]}T00:00:00Z"
+    forecast = {
+        "generated_at": initialization,
+        "issue": {
+            "initial_condition_source": {"id": source_id},
+            "members": 100,
+            "downloads": downloads,
+        },
+        "products": {"rainfall_total": {}, "temperature_mean": {}},
+        "weeks": [{"valid_end": "2026-01-01"}],
+    }
+    forecast_path = public_root / "data" / "forecasts" / source_id / f"{issue_id}.json"
+    forecast_path.parent.mkdir(parents=True, exist_ok=True)
+    forecast_path.write_text(json.dumps(forecast), encoding="utf-8")
+    return {
+        "forecast": f"forecasts/{source_id}/{issue_id}.json",
+        "id": issue_id,
+        "initialization": initialization,
+        "members": 100,
+    }
+
+
+def test_protected_era5_reference_survives_pdf_window_only_while_pdf_exists(
+    tmp_path: Path,
+) -> None:
+    # The ERA5 reference (7 Oct) is past its 56-day PDF window on 3 Dec, but
+    # apply_archive_retention.py protects its PDF, so it must stay the reference
+    # while the file exists, and drop out once the file is gone.
+    ifs = _synthetic_issue(tmp_path, "ifs", "20261202", pdf=True)  # Wednesday
+    era5 = _synthetic_issue(tmp_path, "era5", "20261007", pdf=True)
+    existing = {
+        "initial_condition_sources": [
+            {"id": "gfs", "issues": []},
+            {"id": "era5", "issues": [era5]},
+            {"id": "ifs", "issues": [ifs]},
+        ],
+        "latest_reference": {"source_id": "era5", "issue_id": "20261007"},
+    }
+    now = datetime(2026, 12, 3, 6, tzinfo=timezone.utc)
+
+    kept = build_catalog(existing, tmp_path, now)
+    assert kept["latest_reference"]["issue_id"] == "20261007"
+    record = kept["initial_condition_sources"][1]["issues"][0]
+    assert record["archive"]["pdf_available"] is True
+
+    # Not protected (no previous pointer): the 56-day window applies as before.
+    unprotected = build_catalog({**existing, "latest_reference": None}, tmp_path, now)
+    assert unprotected["latest_reference"] is None
+
+    # PDF absent (keeping the declared checksum would correctly fail as a mismatch,
+    # so drop it the way the retention script does when it removes a PDF).
+    (tmp_path / "downloads/era5/20261007/report.pdf").unlink()
+    _synthetic_issue(tmp_path, "era5", "20261007", pdf=False)
+    gone = build_catalog(existing, tmp_path, now)
+    assert gone["latest_reference"] is None
