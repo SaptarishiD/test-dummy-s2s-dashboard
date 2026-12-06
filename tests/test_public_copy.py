@@ -150,7 +150,7 @@ def test_team_navigation_groups_faculty_then_researchers() -> None:
         "Sandeep Juneja",
         "Parthasarathi Mukhopadhyay",
     )
-    researchers_in_order = ("Ayush Raj", "Saptarishi Dhanuka")
+    researchers_in_order = ("Saptarishi Dhanuka", "Ayush Raj")
     faculty_at = team.index("const FACULTY: TeamMember[]")
     researchers_at = team.index("const RESEARCHERS: TeamMember[]")
     groups_at = team.index("const TEAM_GROUPS: TeamGroup[]")
