@@ -229,13 +229,13 @@
   },
   "current": {
     "source_id": "mme",
-    "issue_id": "20261125",
-    "initialization": "2026-11-25T00:00:00Z",
+    "issue_id": "20261202",
+    "initialization": "2026-12-02T00:00:00Z",
     "members": null,
-    "forecast": "forecasts/mme/20261125.json",
-    "forecast_sha256": "96ad2030ff97d85675c60520bb27bc851bbaa58b364717355fc66e8ffee7dfe4",
-    "valid_through": "2026-12-22",
-    "published_at": "2026-11-26T01:19:31.830792+00:00",
+    "forecast": "forecasts/mme/20261202.json",
+    "forecast_sha256": "2ba41d15f2bec8fd059bea3b9d716822c248dc01781d95948b5e8a5d98dd1b7c",
+    "valid_through": "2026-12-29",
+    "published_at": "2026-12-03T05:48:38.853455+00:00",
     "available_products": [
       "rainfall_total",
       "temperature_mean",
@@ -252,11 +252,11 @@
       "regional_probabilities": false,
       "pdf": true
     },
-    "pdf": "downloads/mme/20261125/S2S_Research_India_Weeks1-4_MME_20261125.pdf"
+    "pdf": "downloads/mme/20261202/S2S_Research_India_Weeks1-4_MME_20261202.pdf"
   },
   "default_source": "mme",
   "default_view": "india",
-  "generated_at": "2026-11-26T01:20:07Z",
+  "generated_at": "2026-12-03T06:09:12Z",
   "global_viewer": {
     "anomaly_variables": [
       "precipitation",
@@ -515,7 +515,7 @@
         {
           "archive": {
             "interactive_available": true,
-            "pdf_available": true,
+            "pdf_available": false,
             "interactive_until": "2027-10-07T00:00:00Z",
             "pdf_until": "2026-12-02T00:00:00Z",
             "metadata": "indefinite"
@@ -534,18 +534,16 @@
             "wind850_mean": true,
             "wind850_anomaly": true,
             "regional_probabilities": true,
-            "pdf": true
+            "pdf": false
           },
           "checksums": {
-            "forecast_sha256": "d3514afdb07bf37b1604c46a6fef81c91bbe0726483b2efb642d9bf53be4a368",
-            "regional_sha256": "86521b749a83edaa150a89b27538765b09a7ce1c5240a5cddbd78aa3afb1c3f2",
-            "pdf_sha256": "b037af382abc392d8b17ef93b79cc28fb2eb752c47e459518c3c737d71204dd7"
+            "forecast_sha256": "9ddce96336dc5d55ccc354df0d28b154453990a56763d385fc054914ee7ded54",
+            "regional_sha256": "86521b749a83edaa150a89b27538765b09a7ce1c5240a5cddbd78aa3afb1c3f2"
           },
           "forecast": "forecasts/gfs/20261007.json",
           "id": "20261007",
           "initialization": "2026-10-07T00:00:00Z",
           "members": 100,
-          "pdf": "downloads/gfs/20261007/S2S_Research_India_Weeks1-4_GFS_20261007.pdf",
           "presentation": {
             "section": "archive",
             "label": "Archived guidance",
@@ -560,7 +558,7 @@
         {
           "archive": {
             "interactive_available": true,
-            "pdf_available": true,
+            "pdf_available": false,
             "interactive_until": "2027-10-04T00:00:00Z",
             "pdf_until": "2026-11-29T00:00:00Z",
             "metadata": "indefinite"
@@ -579,18 +577,16 @@
             "wind850_mean": true,
             "wind850_anomaly": true,
             "regional_probabilities": true,
-            "pdf": true
+            "pdf": false
           },
           "checksums": {
-            "forecast_sha256": "6e093630c3fa49d99028fdf29f16c0384906b512245bd3c62c50d7bbc3686c8d",
-            "regional_sha256": "b546700b3dba82cb69bf3c34a30f68d23265e0dac0ee8e84e15b037f56ba3bee",
-            "pdf_sha256": "c45b6fe2d75a2cf2e5512534f45d240f64c7a7ac29fd4c3054be7e010afff806"
+            "forecast_sha256": "4698591b2f0f9eb6b4b6ba9297e60b43fad3979b4031e71132de7cbfeb33160d",
+            "regional_sha256": "b546700b3dba82cb69bf3c34a30f68d23265e0dac0ee8e84e15b037f56ba3bee"
           },
           "forecast": "forecasts/gfs/20261004.json",
           "id": "20261004",
           "initialization": "2026-10-04T00:00:00Z",
           "members": 100,
-          "pdf": "downloads/gfs/20261004/S2S_Research_India_Weeks1-4_GFS_20261004.pdf",
           "presentation": {
             "section": "archive",
             "label": "Archived guidance",
@@ -1866,7 +1862,7 @@
         {
           "archive": {
             "interactive_available": true,
-            "pdf_available": true,
+            "pdf_available": false,
             "interactive_until": "2027-10-04T00:00:00Z",
             "pdf_until": "2026-11-29T00:00:00Z",
             "metadata": "indefinite"
@@ -1885,18 +1881,16 @@
             "wind850_mean": true,
             "wind850_anomaly": true,
             "regional_probabilities": true,
-            "pdf": true
+            "pdf": false
           },
           "checksums": {
-            "forecast_sha256": "d0f57d026d8a7af16019f7d64dec872240071219c40ace1b30d331b3a50a426b",
-            "regional_sha256": "4e725ed8f0b00da78b889350211a560a6bc347a8f4e481591056948b49bb9cf7",
-            "pdf_sha256": "7f77e454128f1ef358908600b2b28913420cd538798daf91f1af78b767f948d3"
+            "forecast_sha256": "cec9110d3e853d3f4ba1d1c23bc63849459de111cca7ef9b049144665510a495",
+            "regional_sha256": "4e725ed8f0b00da78b889350211a560a6bc347a8f4e481591056948b49bb9cf7"
           },
           "forecast": "forecasts/era5/20261004.json",
           "id": "20261004",
           "initialization": "2026-10-04T00:00:00Z",
           "members": 100,
-          "pdf": "downloads/era5/20261004/S2S_Research_India_Weeks1-4_ERA5_20261004.pdf",
           "presentation": {
             "section": "archive",
             "label": "Delayed ERA5 reference",
@@ -3441,7 +3435,7 @@
         {
           "archive": {
             "interactive_available": true,
-            "pdf_available": true,
+            "pdf_available": false,
             "interactive_until": "2027-10-07T00:00:00Z",
             "pdf_until": "2026-12-02T00:00:00Z",
             "metadata": "indefinite"
@@ -3467,18 +3461,16 @@
             "wind850_mean": true,
             "wind850_anomaly": true,
             "regional_probabilities": true,
-            "pdf": true
+            "pdf": false
           },
           "checksums": {
-            "forecast_sha256": "29acf9d037cf692bd449d2d7a179b82c471ce20fba9da34accbdc7ebf8ec7db9",
-            "regional_sha256": "53781c3a6e33cb59742a0333d28ca3d916d417822d71af035914137e9787adf7",
-            "pdf_sha256": "a0768dde8a3e6e40268cf9fa4b22c44763788b63c5348cb88a09ac6983e33719"
+            "forecast_sha256": "ecc951ea58e4353e5e8a1dcd5b7fdea782e613689a2f6ecd25a3441f4698e12c",
+            "regional_sha256": "53781c3a6e33cb59742a0333d28ca3d916d417822d71af035914137e9787adf7"
           },
           "forecast": "forecasts/ifs/20261007.json",
           "id": "20261007",
           "initialization": "2026-10-07T00:00:00Z",
           "members": 100,
-          "pdf": "downloads/ifs/20261007/S2S_Research_India_Weeks1-4_IFS_20261007.pdf",
           "presentation": {
             "section": "archive",
             "label": "Archived guidance",
@@ -3493,7 +3485,7 @@
         {
           "archive": {
             "interactive_available": true,
-            "pdf_available": true,
+            "pdf_available": false,
             "interactive_until": "2027-10-04T00:00:00Z",
             "pdf_until": "2026-11-29T00:00:00Z",
             "metadata": "indefinite"
@@ -3519,18 +3511,16 @@
             "wind850_mean": true,
             "wind850_anomaly": true,
             "regional_probabilities": true,
-            "pdf": true
+            "pdf": false
           },
           "checksums": {
-            "forecast_sha256": "934507dd48ef54b3229613a03d5de897bd0466a1f5cd89d70fa017e185f9ed4d",
-            "regional_sha256": "7166de841b82e3d0a9ca9ec49472d97dd701a0e2d8597a738fef9f64d1d81698",
-            "pdf_sha256": "67c5eed150fa6cdd7685869442fb3272f22020a7b27a7e4987727716249723bf"
+            "forecast_sha256": "4f149be5558cdddeef1df1474072257d21f4bb32daf05bd69ab1e568585c333c",
+            "regional_sha256": "7166de841b82e3d0a9ca9ec49472d97dd701a0e2d8597a738fef9f64d1d81698"
           },
           "forecast": "forecasts/ifs/20261004.json",
           "id": "20261004",
           "initialization": "2026-10-04T00:00:00Z",
           "members": 100,
-          "pdf": "downloads/ifs/20261004/S2S_Research_India_Weeks1-4_IFS_20261004.pdf",
           "presentation": {
             "section": "archive",
             "label": "Archived guidance",
@@ -4156,13 +4146,56 @@
     },
     {
       "category": "multi_model_ensemble",
-      "default_issue": "20261125",
+      "default_issue": "20261202",
       "description": "AI-based multi-model ensemble combining several AI and physics-based S2S forecast systems. Ensemble-mean fields for weeks 1\u20134.",
       "id": "mme",
       "label": "AI S2S multi-model ensemble mean",
       "short_label": "Multi-model",
       "status": "experimental",
       "issues": [
+        {
+          "forecast": "forecasts/mme/20261202.json",
+          "id": "20261202",
+          "initialization": "2026-12-02T00:00:00Z",
+          "members": null,
+          "role": "operational_experimental",
+          "status": "warning",
+          "available_products": [
+            "rainfall_total",
+            "temperature_mean",
+            "rainfall_anomaly",
+            "temperature_anomaly",
+            "wind850_mean",
+            "wind850_anomaly"
+          ],
+          "capabilities": {
+            "raw_fields": true,
+            "anomalies": true,
+            "wind850_mean": true,
+            "wind850_anomaly": true,
+            "regional_probabilities": false,
+            "pdf": true
+          },
+          "presentation": {
+            "section": "current",
+            "label": "Current guidance",
+            "member_class": "ensemble_mean"
+          },
+          "checksums": {
+            "forecast_sha256": "2ba41d15f2bec8fd059bea3b9d716822c248dc01781d95948b5e8a5d98dd1b7c",
+            "pdf_sha256": "08419d254bd680675798e6d78c7f8bab908c88c9cfa1d3c505793d91a937a12d"
+          },
+          "valid_through": "2026-12-29",
+          "published_at": "2026-12-03T05:48:38.853455+00:00",
+          "pdf": "downloads/mme/20261202/S2S_Research_India_Weeks1-4_MME_20261202.pdf",
+          "archive": {
+            "interactive_available": true,
+            "pdf_available": true,
+            "interactive_until": "2027-12-02T00:00:00Z",
+            "pdf_until": "2027-01-27T00:00:00Z",
+            "metadata": "indefinite"
+          }
+        },
         {
           "forecast": "forecasts/mme/20261125.json",
           "id": "20261125",
@@ -4187,8 +4220,8 @@
             "pdf": true
           },
           "presentation": {
-            "section": "current",
-            "label": "Current guidance",
+            "section": "archive",
+            "label": "Multi-model ensemble mean",
             "member_class": "ensemble_mean"
           },
           "checksums": {
@@ -4409,12 +4442,12 @@
     "regional_outlook": "regional/era5/20261007.json",
     "pdf": "downloads/era5/20261007/S2S_Research_India_Weeks1-4_ERA5_20261007.pdf"
   },
-  "latest_successful_issue": "20261125",
+  "latest_successful_issue": "20261202",
   "operations": {
     "status": "on_schedule",
-    "last_successful_at": "2026-11-26T01:19:31.830792+00:00",
-    "next_expected_at": "2026-11-26T12:00:00Z",
-    "stale_after": "2026-11-27T00:00:00Z"
+    "last_successful_at": "2026-12-03T05:48:38.853455+00:00",
+    "next_expected_at": "2026-12-03T12:00:00Z",
+    "stale_after": "2026-12-04T00:00:00Z"
   },
   "publication": {
     "cadence_days_utc": [
@@ -4423,8 +4456,8 @@
       "Sunday"
     ],
     "target_time_utc": "12:00",
-    "last_successful_at": "2026-11-26T01:19:31.830792+00:00",
-    "next_expected_at": "2026-11-26T12:00:00Z"
+    "last_successful_at": "2026-12-03T05:48:38.853455+00:00",
+    "next_expected_at": "2026-12-03T12:00:00Z"
   },
   "retention": {
     "interactive_days": 365,

@@ -23,9 +23,7 @@
       "id": "era5"
     },
     "downloads": {
-      "compact_json": "data/forecasts/era5/20261004.json",
-      "india_pdf": "downloads/era5/20261004/S2S_Research_India_Weeks1-4_ERA5_20261004.pdf",
-      "india_pdf_sha256": "7f77e454128f1ef358908600b2b28913420cd538798daf91f1af78b767f948d3"
+      "compact_json": "data/forecasts/era5/20261004.json"
     },
     "available_products": [
       "rainfall_total",

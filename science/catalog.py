@@ -105,8 +105,16 @@ def enrich_issue(
     source_id: str,
     public_root: Path,
     now: datetime,
+    protected_reference: bool = False,
 ) -> tuple[dict[str, Any], bool]:
-    """Add capabilities, checksums, retention, and presentation metadata."""
+    """Add capabilities, checksums, retention, and presentation metadata.
+
+    ``protected_reference`` marks the issue that is already the latest ERA5
+    reference.  apply_archive_retention.py never removes that issue's PDF, so
+    while its interactive data is retained and the PDF is still on disk it keeps
+    counting as retained past the 56-day window instead of dropping the
+    reference pointer.
+    """
 
     result = deepcopy(issue)
     forecast_path = _forecast_asset(public_root, str(result["forecast"]))
@@ -183,7 +191,9 @@ def enrich_issue(
     interactive_until = initialization + timedelta(days=365)
     pdf_until = initialization + timedelta(days=56)
     retained_interactive = forecast_path.is_file() and now <= interactive_until
-    retained_pdf = pdf_available and now <= pdf_until
+    retained_pdf = pdf_available and (
+        now <= pdf_until or (protected_reference and retained_interactive)
+    )
     result.update(
         {
             "available_products": products,
@@ -269,6 +279,12 @@ def build_catalog(
             "catalog sources must be ordered GFS, ERA5, then optional IFS and MME"
         )
 
+    previous_reference = existing.get("latest_reference")
+    protected = (
+        (previous_reference.get("source_id"), str(previous_reference.get("issue_id")))
+        if isinstance(previous_reference, dict)
+        else None
+    )
     complete_by_source: dict[str, list[dict[str, Any]]] = {
         source_id: [] for source_id in source_ids
     }
@@ -276,7 +292,13 @@ def build_catalog(
         source_id = str(source["id"])
         enriched: list[dict[str, Any]] = []
         for issue in source.get("issues", []):
-            item, complete = enrich_issue(issue, source_id, public_root, now)
+            item, complete = enrich_issue(
+                issue,
+                source_id,
+                public_root,
+                now,
+                protected_reference=(source_id, str(issue["id"])) == protected,
+            )
             enriched.append(item)
             if complete:
                 complete_by_source[source_id].append(item)

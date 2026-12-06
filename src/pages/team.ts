@@ -47,14 +47,6 @@ const FACULTY: TeamMember[] = [
 
 const RESEARCHERS: TeamMember[] = [
   {
-    name: "Ayush Raj",
-    professionalTitle: "MS Thesis Researcher · AI weather research",
-    affiliation: "IISER Pune · SCDLDS",
-    expertise: "AI for weather and climate prediction, with a focus on improving regional S2S forecasts.",
-    image: "./team/ayush-raj.webp",
-    profile: "https://in.linkedin.com/in/ayush-raj-7608a424a",
-  },
-  {
     name: "Saptarishi Dhanuka",
     professionalTitle: "Pre-doctoral Fellow · AI weather research",
     affiliation: "Ashoka University · SCDLDS",
@@ -62,6 +54,14 @@ const RESEARCHERS: TeamMember[] = [
     image: "./team/saptarishi-dhanuka.jpg",
     imagePosition: "center 20%",
     profile: "https://www.linkedin.com/in/saptarishi-dhanuka/",
+  },
+  {
+    name: "Ayush Raj",
+    professionalTitle: "MS Thesis Researcher · AI weather research",
+    affiliation: "IISER Pune · SCDLDS",
+    expertise: "AI for weather and climate prediction, with a focus on improving regional S2S forecasts.",
+    image: "./team/ayush-raj.webp",
+    profile: "https://in.linkedin.com/in/ayush-raj-7608a424a",
   },
 ];
 
