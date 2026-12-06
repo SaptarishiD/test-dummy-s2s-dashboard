@@ -174,7 +174,7 @@ def test_team_navigation_groups_faculty_then_researchers() -> None:
         "MS Thesis Researcher \u00b7 AI weather research",
         "Professor of Computer Science \u00b7 Centre Director",
         "Visiting Faculty \u00b7 Earth & Environmental Sciences",
-        "Pre-doctoral Fellow \u00b7 AI weather research",
+        "Research Associate \u00b7 AI Research for Science, Weather and Forecasting",
     ):
         assert designation in team
     assert "People behind the forecast" not in team
