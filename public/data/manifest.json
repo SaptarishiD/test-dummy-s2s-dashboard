@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T05:23:22.751243+00:00",
+  "generated_at": "2026-12-15T05:23:57.331088+00:00",
   "deployed_commit": "local-uncommitted",
   "inventory_scope": "Every deployed public file except data/manifest.json itself, whose self-checksum would be recursive.",
   "files": [
@@ -1308,6 +1308,16 @@
       "path": "reports/s2s-summary-india-2026-12-02.pdf",
       "size_bytes": 4343428,
       "sha256": "08419d254bd680675798e6d78c7f8bab908c88c9cfa1d3c505793d91a937a12d"
+    },
+    {
+      "path": "reports/s2s-summary-india-2026-12-13-cover.png",
+      "size_bytes": 420079,
+      "sha256": "c5bd7006e79244011f9e70b2f083837ac29df5b03ee103946b3434d71a0c65fe"
+    },
+    {
+      "path": "reports/s2s-summary-india-2026-12-13.pdf",
+      "size_bytes": 4308484,
+      "sha256": "4dcebcfaa148feef5ca11f15690990ec1e98335ce4ebf6cf5d8f9659c740a666"
     },
     {
       "path": "team/ayush-raj.webp",
