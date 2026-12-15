@@ -23,9 +23,7 @@
       "id": "gfs"
     },
     "downloads": {
-      "compact_json": "data/forecasts/gfs/20261014.json",
-      "india_pdf": "downloads/gfs/20261014/S2S_Research_India_Weeks1-4_GFS_20261014.pdf",
-      "india_pdf_sha256": "40ecd162baeee1f8c25b786f2add799339443c45824ee3f5d1c1fda54d3a9e91"
+      "compact_json": "data/forecasts/gfs/20261014.json"
     },
     "available_products": [
       "rainfall_total",
