@@ -23,9 +23,7 @@
       "id": "ifs"
     },
     "downloads": {
-      "compact_json": "data/forecasts/ifs/20261011.json",
-      "india_pdf": "downloads/ifs/20261011/S2S_Research_India_Weeks1-4_IFS_20261011.pdf",
-      "india_pdf_sha256": "6d9c126bd9676ef6a5d5d5b40a83e5f627b2eb1244f94c9a006e74b55baa123f"
+      "compact_json": "data/forecasts/ifs/20261011.json"
     },
     "available_products": [
       "rainfall_total",

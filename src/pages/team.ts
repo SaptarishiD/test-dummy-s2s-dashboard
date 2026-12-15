@@ -48,7 +48,7 @@ const FACULTY: TeamMember[] = [
 const RESEARCHERS: TeamMember[] = [
   {
     name: "Saptarishi Dhanuka",
-    professionalTitle: "Pre-doctoral Fellow · AI weather research",
+    professionalTitle: "Research Associate · AI Research for Science, Weather and Forecasting",
     affiliation: "Ashoka University · SCDLDS",
     expertise: "AI x Science, Earth Systems & Climate: Radar, Finetuning, Ensembling, Monsoons, S2S, Pollutants, EO Foundational Models",
     image: "./team/saptarishi-dhanuka.jpg",
