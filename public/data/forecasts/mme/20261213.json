@@ -11,7 +11,7 @@
     "ensemble_representation": "multi_model_ensemble_mean",
     "lead_days": 28,
     "status": "warning",
-    "scientific_status": "Ensemble-mean fields only. This issue has no probability, spread or extreme products.",
+    "scientific_status": "Ensemble-mean fields only.",
     "initial_condition_source": {
       "label": "AI S2S multi-model ensemble mean",
       "short_label": "Multi-model",
