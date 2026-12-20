@@ -720,12 +720,6 @@ export function renderForecastPage(
       ${limitedCurrentBanner}
 
       <div class="india-map-workspace">
-        <div class="india-view-selector" role="group" aria-label="Forecast view">
-          <button type="button" data-forecast-view="mean" class="is-active" aria-pressed="true">Mean</button>
-          <button type="button" data-forecast-view="probability" aria-pressed="false">Probability</button>
-          <button type="button" data-forecast-view="spread" aria-pressed="false">Ensemble spread</button>
-          <button type="button" data-forecast-view="extremes" aria-pressed="false">Extremes</button>
-        </div>
         <div class="india-toolbar">
           <div class="india-toolbar__variables">
             <div class="india-product-tabs" id="india-product-tabs" role="group" aria-label="Forecast variable"></div>

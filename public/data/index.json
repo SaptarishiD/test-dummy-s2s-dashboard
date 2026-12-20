@@ -233,7 +233,7 @@
     "initialization": "2026-12-19T00:00:00Z",
     "members": null,
     "forecast": "forecasts/mme/20261219.json",
-    "forecast_sha256": "f4a6ad2dbb94664895f440875a96157212f88f211740dc6a719f08c84e85b00b",
+    "forecast_sha256": "f09b38ad65d50d9f4b3aa19c90ac1f46d5475fb4e3561eccf20a84533312b1ce",
     "valid_through": "2027-01-15",
     "published_at": "2026-12-20T05:04:20.595892+00:00",
     "available_products": [
@@ -256,7 +256,7 @@
   },
   "default_source": "mme",
   "default_view": "india",
-  "generated_at": "2026-12-20T05:05:25Z",
+  "generated_at": "2026-12-20T05:09:58Z",
   "global_viewer": {
     "anomaly_variables": [
       "precipitation",
@@ -4166,7 +4166,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "f4a6ad2dbb94664895f440875a96157212f88f211740dc6a719f08c84e85b00b",
+            "forecast_sha256": "f09b38ad65d50d9f4b3aa19c90ac1f46d5475fb4e3561eccf20a84533312b1ce",
             "pdf_sha256": "e459be52973dac06d778b51282923b766d44e76e5ebfbbffcbe75804cc3cde9d"
           },
           "valid_through": "2027-01-15",
@@ -4209,7 +4209,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "624fbaec9c5b19aa5024d21655e71558f4da79d4ee92d6caf38eded7f0339da6",
+            "forecast_sha256": "e8e6f9db1c0e87f6cbed4d35f482304bf72a1945ce87462b337880455f1348a7",
             "pdf_sha256": "4dcebcfaa148feef5ca11f15690990ec1e98335ce4ebf6cf5d8f9659c740a666"
           },
           "valid_through": "2027-01-09",
@@ -4252,7 +4252,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "2ba41d15f2bec8fd059bea3b9d716822c248dc01781d95948b5e8a5d98dd1b7c",
+            "forecast_sha256": "1216de7432437fb5f16a033b38404efcd80b9751bc2f858ebd98bc9a9e6a2d17",
             "pdf_sha256": "08419d254bd680675798e6d78c7f8bab908c88c9cfa1d3c505793d91a937a12d"
           },
           "valid_through": "2026-12-29",
@@ -4295,7 +4295,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "96ad2030ff97d85675c60520bb27bc851bbaa58b364717355fc66e8ffee7dfe4",
+            "forecast_sha256": "5fa6003d0f78d167fa62f43f6e62976f5dcdbeec887099895325ec0f9d7ec341",
             "pdf_sha256": "402f22b14e19d8a2dd4e638270b6ecd949487ba04ada281a8ca8287e04f086df"
           },
           "valid_through": "2026-12-22",
@@ -4338,7 +4338,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "9d3f762885b6f005033d29f71561913f0bc5223f2985f8b4f6ef3c2fd191dc92",
+            "forecast_sha256": "bf5c916e9b7e2597937d322ea7b7f738dc6c4eafa4ef88a612fae6936738c7b1",
             "pdf_sha256": "d4883c1b10c91a4e78c8a44230bac377f51367fea0902c2055e2a344af16c924"
           },
           "valid_through": "2026-12-19",
@@ -4381,7 +4381,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "7b077498a3addda804fb8a10c3d1337f8077c60edf1d22bca7f766184e59e766",
+            "forecast_sha256": "87a7825f93cf1b54e670558466abea39401dde316c058267e9ca802b78e22fb3",
             "pdf_sha256": "6af7078357e579dcb017b50d7399e9d0781a11fe3e962053dccd68b39128f24d"
           },
           "valid_through": "2026-12-16",
@@ -4424,7 +4424,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "5509ad85f221f7876995c84ad4244a9d063c4c1190802f07f0199b3c905d6b98",
+            "forecast_sha256": "130ac2bd1591007f79b972f64e64a8e16c8aea2f920d23aa4493964693e1aa98",
             "pdf_sha256": "da9ad617fa2f0601974c08f3501d3aaedec94ad0175bce132344741481d93c64"
           },
           "valid_through": "2026-12-12",
@@ -4467,7 +4467,7 @@
             "member_class": "ensemble_mean"
           },
           "checksums": {
-            "forecast_sha256": "6f982e9b8b36e8d99fc18f1d6b3265d0a591de8e9d1e8650e712c87517002ed1",
+            "forecast_sha256": "dae0aebe126141a7068f45aeaf003e45865779ffd859f75e86349a19794c3497",
             "pdf_sha256": "ccd85e1b28c818795853052bb4c40b17b078966a56ff46687313e41a94c2379a"
           },
           "valid_through": "2026-12-05",

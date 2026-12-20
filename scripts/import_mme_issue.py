@@ -167,10 +167,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             "ensemble_representation": "multi_model_ensemble_mean",
             "lead_days": WEEKS * 7,
             "status": "warning",
-            "scientific_status": (
-                "Ensemble-mean fields only. This issue has no "
-                "probability, spread or extreme products."
-            ),
+            "scientific_status": "Ensemble-mean fields only.",
             "initial_condition_source": {
                 "label": LABEL,
                 "short_label": "Multi-model",

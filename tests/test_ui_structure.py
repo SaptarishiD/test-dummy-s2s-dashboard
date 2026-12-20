@@ -387,10 +387,8 @@ def test_shared_header_uses_the_page_rail_and_purpose_labeled_navigation() -> No
 
 def test_forecast_integrates_uncertainty_and_extreme_views_without_replacing_mean() -> None:
     forecast = read("src/pages/forecast.ts")
-    assert 'data-forecast-view="mean" class="is-active"' in forecast
-    assert 'data-forecast-view="probability"' in forecast
-    assert 'data-forecast-view="spread"' in forecast
-    assert 'data-forecast-view="extremes"' in forecast
+    # Probability, spread and extremes tabs removed at the owner's request (20 Dec 2026); mean is the only view.
+    assert '<button type="button" data-forecast-view=' not in forecast
     assert 'let selectedView: ForecastView = "mean"' in forecast
     assert 'const meanCandidates: ProductKey[]' in forecast
     assert 'if (matchingMeanProduct) selectedProduct = matchingMeanProduct' in forecast
