@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T05:09:59.852925+00:00",
+  "generated_at": "2026-12-21T07:13:23.901144+00:00",
   "deployed_commit": "local-uncommitted",
   "inventory_scope": "Every deployed public file except data/manifest.json itself, whose self-checksum would be recursive.",
   "files": [
@@ -615,6 +615,11 @@
       "sha256": "f09b38ad65d50d9f4b3aa19c90ac1f46d5475fb4e3561eccf20a84533312b1ce"
     },
     {
+      "path": "data/forecasts/mme/20261220.json",
+      "size_bytes": 582439,
+      "sha256": "b2d6137d530dd3e2f44b9c98d411fe22b8971d781ec03ea66fa8ca3cad335803"
+    },
+    {
       "path": "data/formulas.json",
       "size_bytes": 3123,
       "sha256": "f1a188e9f4626deed103fc4d317bf5972d3636b8aa0e3a2690ec2282d8c9c4b7"
@@ -736,8 +741,8 @@
     },
     {
       "path": "data/index.json",
-      "size_bytes": 159819,
-      "sha256": "cbbab420584264908c44f89301d9b9335e8d09ba0370a963070243ae572d1f54"
+      "size_bytes": 161401,
+      "sha256": "8d6746212bedc86857c2b8c3d07ce11ae9b3544501a26aa890fe25f9d6fbc88b"
     },
     {
       "path": "data/india-admin.json",
@@ -1205,6 +1210,11 @@
       "sha256": "e459be52973dac06d778b51282923b766d44e76e5ebfbbffcbe75804cc3cde9d"
     },
     {
+      "path": "downloads/mme/20261220/S2S_Research_India_Weeks1-4_MME_20261220.pdf",
+      "size_bytes": 4343997,
+      "sha256": "ced914fe900dfe3007dab4f1e0ce7f4966a2431cea15b0a36ec854f520b4decb"
+    },
+    {
       "path": "meeting/20260731/rainfall-anomaly.png",
       "size_bytes": 488714,
       "sha256": "890b59489a8bfeb1bbd6529a1d54d6b0f23dff057ee383a3c1038355508830c3"
@@ -1328,6 +1338,16 @@
       "path": "reports/s2s-summary-india-2026-12-19.pdf",
       "size_bytes": 4345701,
       "sha256": "e459be52973dac06d778b51282923b766d44e76e5ebfbbffcbe75804cc3cde9d"
+    },
+    {
+      "path": "reports/s2s-summary-india-2026-12-20-cover.png",
+      "size_bytes": 436470,
+      "sha256": "394834d9be5c82ff1b5e8bde978797e94b67f463ec73dc3929ca19dd607fb52c"
+    },
+    {
+      "path": "reports/s2s-summary-india-2026-12-20.pdf",
+      "size_bytes": 4343997,
+      "sha256": "ced914fe900dfe3007dab4f1e0ce7f4966a2431cea15b0a36ec854f520b4decb"
     },
     {
       "path": "team/ayush-raj.webp",

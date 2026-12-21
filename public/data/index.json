@@ -229,13 +229,13 @@
   },
   "current": {
     "source_id": "mme",
-    "issue_id": "20261219",
-    "initialization": "2026-12-19T00:00:00Z",
+    "issue_id": "20261220",
+    "initialization": "2026-12-20T00:00:00Z",
     "members": null,
-    "forecast": "forecasts/mme/20261219.json",
-    "forecast_sha256": "f09b38ad65d50d9f4b3aa19c90ac1f46d5475fb4e3561eccf20a84533312b1ce",
-    "valid_through": "2027-01-15",
-    "published_at": "2026-12-20T05:04:20.595892+00:00",
+    "forecast": "forecasts/mme/20261220.json",
+    "forecast_sha256": "b2d6137d530dd3e2f44b9c98d411fe22b8971d781ec03ea66fa8ca3cad335803",
+    "valid_through": "2027-01-16",
+    "published_at": "2026-12-21T07:12:55.023504+00:00",
     "available_products": [
       "rainfall_total",
       "temperature_mean",
@@ -252,11 +252,11 @@
       "regional_probabilities": false,
       "pdf": true
     },
-    "pdf": "downloads/mme/20261219/S2S_Research_India_Weeks1-4_MME_20261219.pdf"
+    "pdf": "downloads/mme/20261220/S2S_Research_India_Weeks1-4_MME_20261220.pdf"
   },
   "default_source": "mme",
   "default_view": "india",
-  "generated_at": "2026-12-20T05:09:58Z",
+  "generated_at": "2026-12-21T07:13:22Z",
   "global_viewer": {
     "anomaly_variables": [
       "precipitation",
@@ -4130,13 +4130,56 @@
     },
     {
       "category": "multi_model_ensemble",
-      "default_issue": "20261219",
+      "default_issue": "20261220",
       "description": "AI-based multi-model ensemble combining several AI and physics-based S2S forecast systems. Ensemble-mean fields for weeks 1\u20134.",
       "id": "mme",
       "label": "AI S2S multi-model ensemble mean",
       "short_label": "Multi-model",
       "status": "experimental",
       "issues": [
+        {
+          "id": "20261220",
+          "forecast": "forecasts/mme/20261220.json",
+          "initialization": "2026-12-20T00:00:00Z",
+          "role": "operational_experimental",
+          "status": "warning",
+          "members": null,
+          "available_products": [
+            "rainfall_total",
+            "temperature_mean",
+            "rainfall_anomaly",
+            "temperature_anomaly",
+            "wind850_mean",
+            "wind850_anomaly"
+          ],
+          "capabilities": {
+            "raw_fields": true,
+            "anomalies": true,
+            "wind850_mean": true,
+            "wind850_anomaly": true,
+            "regional_probabilities": false,
+            "pdf": true
+          },
+          "presentation": {
+            "section": "current",
+            "label": "Current guidance",
+            "member_class": "ensemble_mean"
+          },
+          "checksums": {
+            "forecast_sha256": "b2d6137d530dd3e2f44b9c98d411fe22b8971d781ec03ea66fa8ca3cad335803",
+            "pdf_sha256": "ced914fe900dfe3007dab4f1e0ce7f4966a2431cea15b0a36ec854f520b4decb"
+          },
+          "valid_through": "2027-01-16",
+          "published_at": "2026-12-21T07:12:55.023504+00:00",
+          "pdf": "downloads/mme/20261220/S2S_Research_India_Weeks1-4_MME_20261220.pdf",
+          "archive": {
+            "interactive_available": true,
+            "pdf_available": true,
+            "interactive_until": "2027-12-20T00:00:00Z",
+            "pdf_until": "2027-02-14T00:00:00Z",
+            "metadata": "indefinite"
+          }
+        },
         {
           "forecast": "forecasts/mme/20261219.json",
           "id": "20261219",
@@ -4161,8 +4204,8 @@
             "pdf": true
           },
           "presentation": {
-            "section": "current",
-            "label": "Current guidance",
+            "section": "archive",
+            "label": "Multi-model ensemble mean",
             "member_class": "ensemble_mean"
           },
           "checksums": {
@@ -4512,12 +4555,12 @@
     "regional_outlook": "regional/era5/20261007.json",
     "pdf": "downloads/era5/20261007/S2S_Research_India_Weeks1-4_ERA5_20261007.pdf"
   },
-  "latest_successful_issue": "20261219",
+  "latest_successful_issue": "20261220",
   "operations": {
     "status": "on_schedule",
-    "last_successful_at": "2026-12-20T05:04:20.595892+00:00",
-    "next_expected_at": "2026-12-20T12:00:00Z",
-    "stale_after": "2026-12-21T00:00:00Z"
+    "last_successful_at": "2026-12-21T07:12:55.023504+00:00",
+    "next_expected_at": "2026-12-23T12:00:00Z",
+    "stale_after": "2026-12-24T00:00:00Z"
   },
   "publication": {
     "cadence_days_utc": [
@@ -4527,8 +4570,8 @@
       "Sunday"
     ],
     "target_time_utc": "12:00",
-    "last_successful_at": "2026-12-20T05:04:20.595892+00:00",
-    "next_expected_at": "2026-12-20T12:00:00Z"
+    "last_successful_at": "2026-12-21T07:12:55.023504+00:00",
+    "next_expected_at": "2026-12-23T12:00:00Z"
   },
   "retention": {
     "interactive_days": 365,
