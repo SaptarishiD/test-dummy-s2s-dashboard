@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T07:13:23.901144+00:00",
+  "generated_at": "2026-12-28T08:43:29.203815+00:00",
   "deployed_commit": "local-uncommitted",
   "inventory_scope": "Every deployed public file except data/manifest.json itself, whose self-checksum would be recursive.",
   "files": [
@@ -566,8 +566,8 @@
     },
     {
       "path": "data/forecasts/ifs/20261028.json",
-      "size_bytes": 834931,
-      "sha256": "5be71b37c6c5e4d391950724c44068c4503adaf9790f6dfd2a662b67cad0fa56"
+      "size_bytes": 834747,
+      "sha256": "fc468f7d1c581571f277713dd4628b4571c1cc64a0d14a94f5575f8866130f9d"
     },
     {
       "path": "data/forecasts/ifs/20261104.json",
@@ -618,6 +618,11 @@
       "path": "data/forecasts/mme/20261220.json",
       "size_bytes": 582439,
       "sha256": "b2d6137d530dd3e2f44b9c98d411fe22b8971d781ec03ea66fa8ca3cad335803"
+    },
+    {
+      "path": "data/forecasts/mme/20261227.json",
+      "size_bytes": 582055,
+      "sha256": "65e42ab8e1b7d58493f64690ce1d0cf80cf57f24ce1678316bbbfd6271550a95"
     },
     {
       "path": "data/formulas.json",
@@ -741,8 +746,8 @@
     },
     {
       "path": "data/index.json",
-      "size_bytes": 161401,
-      "sha256": "8d6746212bedc86857c2b8c3d07ce11ae9b3544501a26aa890fe25f9d6fbc88b"
+      "size_bytes": 162803,
+      "sha256": "4cce0cc8dd21d2e8bca0721bd7e6eb155dbedc2d3d7f93ec26fe08c60ec724c0"
     },
     {
       "path": "data/india-admin.json",
@@ -1160,11 +1165,6 @@
       "sha256": "2cea7960b81f900e46b251b1dbb2011c0d5edb56b5409ffbc6e4a7c6b84cd6ca"
     },
     {
-      "path": "downloads/ifs/20261028/S2S_Research_India_Weeks1-4_IFS_20261028.pdf",
-      "size_bytes": 4335168,
-      "sha256": "0f56eb7830b488cbc386a1256fc507329403e9c6fb4ad31468419a5eabbcdb31"
-    },
-    {
       "path": "downloads/ifs/20261104/S2S_Research_India_Weeks1-4_IFS_20261104.pdf",
       "size_bytes": 4336995,
       "sha256": "9c91f8673886f17eee1d80670ca8a7f222aad42deacfd00035f8988e8d95d849"
@@ -1213,6 +1213,11 @@
       "path": "downloads/mme/20261220/S2S_Research_India_Weeks1-4_MME_20261220.pdf",
       "size_bytes": 4343997,
       "sha256": "ced914fe900dfe3007dab4f1e0ce7f4966a2431cea15b0a36ec854f520b4decb"
+    },
+    {
+      "path": "downloads/mme/20261227/S2S_Research_India_Weeks1-4_MME_20261227.pdf",
+      "size_bytes": 4321500,
+      "sha256": "ab7fabea2c4d47ed953c8024f7ecb29ced9b3d0825e2d6f8c3f00231ac66f271"
     },
     {
       "path": "meeting/20260731/rainfall-anomaly.png",
@@ -1348,6 +1353,16 @@
       "path": "reports/s2s-summary-india-2026-12-20.pdf",
       "size_bytes": 4343997,
       "sha256": "ced914fe900dfe3007dab4f1e0ce7f4966a2431cea15b0a36ec854f520b4decb"
+    },
+    {
+      "path": "reports/s2s-summary-india-2026-12-27-cover.png",
+      "size_bytes": 415961,
+      "sha256": "c483d207457ae9ffebaf4d816fb22f53275422f411cfe5c3eb8beb3ece3617a7"
+    },
+    {
+      "path": "reports/s2s-summary-india-2026-12-27.pdf",
+      "size_bytes": 4321500,
+      "sha256": "ab7fabea2c4d47ed953c8024f7ecb29ced9b3d0825e2d6f8c3f00231ac66f271"
     },
     {
       "path": "team/ayush-raj.webp",
