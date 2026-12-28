@@ -18,7 +18,6 @@ import {
   issueIsCurrent,
   productKeysForForecast,
   sourceById,
-  sourcesForDisplay,
   type CatalogIssue,
 } from "../lib/catalog";
 import type {
@@ -585,11 +584,6 @@ export function renderForecastPage(
     : "./#india";
   const sourceLatestIssue = defaultIssueForSource(index, source);
   const isSourceLatest = sourceLatestIssue?.id === catalogIssue.id;
-  const matchedSource = index.initial_condition_sources.find(
-    (candidate) =>
-      candidate.id !== sourceId &&
-      candidate.issues.some((issue) => issue.id === currentIssueId),
-  );
   const pdfPath = forecast.issue.downloads?.domain_pdf ??
     forecast.issue.downloads?.india_pdf;
   const pdfReady = typeof pdfPath === "string" && pdfPath.endsWith(".pdf");
@@ -677,22 +671,6 @@ export function renderForecastPage(
         <div id="india-comparison-explorer"></div>
       </section>`
     : "";
-  const displaySources = sourcesForDisplay(index);
-  const preferredIssues = new Map(
-    displaySources.map((candidate) => [
-      candidate.id,
-      defaultIssueForSource(index, candidate),
-    ] as const),
-  );
-  const latestSourceDates = displaySources
-    .map((candidate) => {
-      const preferred = preferredIssues.get(candidate.id);
-      return preferred
-        ? `<span><strong>${candidate.short_label}</strong><time datetime="${preferred.initialization.slice(0, 10)}">${friendlyDate(preferred.initialization, true)}</time></span>`
-        : "";
-    })
-    .filter(Boolean)
-    .join("");
 
   container.innerHTML = `
     <section class="india-sheet" data-product="${defaultProduct}">
@@ -812,10 +790,8 @@ export function renderForecastPage(
 
       <section class="india-forecast-details" aria-labelledby="india-forecast-details-title">
         <header class="india-forecast-details__header">
-          <h2 id="india-forecast-details-title">Sources and downloads</h2>
-          <p>${multiModelMain
-            ? "The main forecast is an AI-based multi-model ensemble mean for weeks 1–4. The other sources are runs of a single experimental AI ensemble started from different datasets."
-            : "This experimental AI ensemble can start from different datasets. IFS is the main forecast, GFS is a secondary proxy, and ERA5 is a delayed research reference."}</p>
+          <h2 id="india-forecast-details-title">Downloads</h2>
+          <p>The main forecast is an AI-based multi-model ensemble mean for weeks 1–4.</p>
         </header>
         ${domainCatalog && domainCatalog.domains.length > 1 ? `
           <label class="india-domain-select">Forecast domain
@@ -831,46 +807,6 @@ export function renderForecastPage(
             <strong>${forecast.issue.initial_condition_source.label}</strong>
           </div>
           <span class="india-experimental">Experimental AI ensemble</span>
-          <details class="india-source-guide">
-            <summary
-              aria-label="Explain IFS, GFS, and ERA5 sources"
-              title="Explain forecast sources"
-            >
-              <span class="india-source-guide__icon" aria-hidden="true">i</span>
-              <span>About sources</span>
-            </summary>
-            <div class="india-source-guide__panel" id="india-source-guide">
-              <strong>${multiModelMain ? "Main forecast and input sources" : "One forecast system, three input sources"}</strong>
-              <p>${multiModelMain
-                ? "The multi-model entry combines several forecast systems; the other labels describe how one experimental forecasting system is initialized."
-                : "These labels describe how the same experimental forecasting system is initialized."}</p>
-              <dl>
-                ${sourceById(index, "mme") ? `<div><dt>Multi-model</dt><dd>AI-based multi-model ensemble combining several AI and physics-based S2S forecast systems; ensemble mean for weeks 1–4.</dd></div>` : ""}
-                <div><dt>IFS</dt><dd>ECMWF Integrated Forecasting System inputs; ${multiModelMain ? "single-model" : "main"} experimental guidance.</dd></div>
-                <div><dt>GFS</dt><dd>Global Forecast System inputs; secondary near-real-time proxy.</dd></div>
-                <div><dt>ERA5</dt><dd>Delayed ECMWF reanalysis reference for controlled comparisons, not current guidance.</dd></div>
-              </dl>
-            </div>
-          </details>
-        </div>
-        <div class="india-source-selection">
-          <div class="india-source-tabs" role="navigation" aria-label="Initial-condition source" aria-describedby="india-source-guide india-source-date-notice">
-            ${displaySources.map((candidate) => {
-              const preferred = preferredIssues.get(candidate.id);
-              if (!preferred) return `<span class="is-pending" aria-disabled="true"><span>${candidate.short_label}</span><small>Pilot pending</small></span>`;
-              return `
-              <a href="${sourceLink(candidate.id, preferred.id)}" class="${candidate.id === sourceId ? "is-active" : ""}" ${candidate.id === sourceId ? "aria-current=\"page\"" : ""}>
-                <span>${candidate.short_label}</span>
-                <small>${candidate.id === index.default_source ? "Main forecast" : candidate.category === "operational_proxy" ? "Secondary proxy" : candidate.category === "operational_initialization" ? "Single-model run" : "Delayed reference"}</small>
-              </a>
-            `;}).join("")}
-          </div>
-          <div class="india-source-date-notice" id="india-source-date-notice" role="note">
-            <span>Latest validated runs</span>
-            <div>${latestSourceDates}</div>
-            <small>Sources update on different dates. Selecting one opens its latest run.</small>
-          </div>
-          ${matchedSource ? `<a class="india-matched-run" href="${sourceLink(matchedSource.id, currentIssueId)}">Compare this ${friendlyDate(forecast.issue.initialization.slice(0, 10), true)} run with ${matchedSource.short_label} inputs →</a>` : ""}
         </div>
         <div class="india-run-actions" aria-label="Forecast downloads">
           <div class="india-run-actions__secondary">

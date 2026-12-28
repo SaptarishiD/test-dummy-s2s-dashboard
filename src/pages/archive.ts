@@ -84,7 +84,7 @@ export function renderArchivePage(container: HTMLElement, data: AppData): void {
         <div>
           <span class="archive-eyebrow">Validated issue catalogue</span>
           <h1>Forecast archive</h1>
-          <p>${activeDomain?.label ?? "India"} · Browse past forecast issues without loading their map data. ERA5 runs are retained as delayed reference experiments.</p>
+          <p>${activeDomain?.label ?? "India"} · Browse past forecast issues without loading their map data.</p>
         </div>
         ${currentSelection ? `
           <a class="archive-current-link" href="${currentHref}">

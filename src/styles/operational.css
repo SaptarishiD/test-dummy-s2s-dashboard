@@ -314,7 +314,7 @@ select:focus-visible {
 .archive-route .site-footer,
 .briefing-route .site-footer,
 .team-route .site-footer {
-  grid-template-columns: minmax(250px, 1.15fr) repeat(3, minmax(170px, 1fr));
+  grid-template-columns: minmax(250px, 1.15fr) repeat(2, minmax(170px, 1fr));
   gap: 38px;
   padding: 44px max(24px, calc((100vw - 1320px) / 2));
   background: var(--ops-navy);
@@ -542,239 +542,6 @@ select:focus-visible {
   font-weight: 750;
 }
 
-.india-source-guide {
-  position: relative;
-  z-index: 12;
-}
-
-.india-source-guide[open] {
-  flex: 1 1 100%;
-}
-
-.india-source-guide summary {
-  display: inline-flex;
-  gap: 6px;
-  width: auto;
-  min-height: 32px;
-  padding: 0 9px 0 6px;
-  align-items: center;
-  justify-content: center;
-  color: #4d5f75;
-  font-size: 9px;
-  font-weight: 750;
-  cursor: pointer;
-  list-style: none;
-  background: var(--ops-surface-muted);
-  border: 1px solid var(--ops-line);
-  border-radius: 7px;
-}
-
-.india-source-guide summary::-webkit-details-marker {
-  display: none;
-}
-
-.india-source-guide summary:hover,
-.india-source-guide[open] summary {
-  color: var(--ops-blue);
-  background: var(--ops-blue-soft);
-  border-color: #c5d7ee;
-}
-
-.india-source-guide summary:focus-visible {
-  outline: 3px solid var(--ops-blue);
-  outline-offset: 2px;
-}
-
-.india-run-console__heading .india-source-guide__icon {
-  display: inline-grid;
-  width: 18px;
-  height: 18px;
-  place-items: center;
-  color: #fff;
-  font: 800 12px/1 Georgia, serif;
-  letter-spacing: 0;
-  background: var(--ops-blue);
-  border-radius: 999px;
-}
-
-.india-run-console__heading .india-source-guide summary > span:last-child {
-  color: inherit;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.india-source-guide__panel {
-  position: static;
-  width: 100%;
-  max-width: 680px;
-  margin-top: 8px;
-  padding: 16px;
-  color: var(--ops-ink-soft);
-  background: var(--ops-surface-muted);
-  border: 1px solid var(--ops-line-strong);
-  border-radius: 8px;
-  box-shadow: none;
-}
-
-.india-run-console__heading .india-source-guide__panel > strong {
-  display: block;
-  color: var(--ops-ink);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.india-source-guide__panel > p {
-  max-width: none;
-  margin: 5px 0 12px;
-  color: var(--ops-ink-soft);
-  font-size: 11px;
-  line-height: 1.5;
-  text-align: left;
-}
-
-.india-source-guide__panel dl {
-  display: grid;
-  gap: 7px;
-  margin: 0;
-}
-
-.india-source-guide__panel dl > div {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  gap: 10px;
-  padding-top: 7px;
-  border-top: 1px solid var(--ops-line);
-}
-
-.india-source-guide__panel dt {
-  color: var(--ops-blue);
-  font-size: 10px;
-  font-weight: 850;
-}
-
-.india-source-guide__panel dd {
-  margin: 0;
-  color: #526277;
-  font-size: 11px;
-  line-height: 1.45;
-}
-
-.india-source-tabs {
-  gap: 0;
-  overflow: hidden;
-  background: var(--ops-surface);
-  border: 1px solid var(--ops-line-strong);
-  border-radius: 8px;
-}
-
-.india-source-selection {
-  display: grid;
-  grid-column: 1;
-  grid-row: 2;
-  gap: 0;
-  align-self: stretch;
-  padding-top: 12px;
-}
-
-.india-source-date-notice {
-  margin: 0;
-  padding: 10px 2px 0;
-  color: var(--ops-ink-soft);
-  font-size: 9px;
-  line-height: 1.45;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
-
-.india-source-date-notice > span {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--ops-ink-faint);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.india-source-date-notice > div {
-  display: flex;
-  gap: 4px 14px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.india-source-date-notice > div > span {
-  display: inline-flex;
-  gap: 4px;
-  color: #3f5066;
-  font-size: 10px;
-}
-
-.india-source-date-notice small {
-  display: block;
-  margin-top: 3px;
-  color: var(--ops-ink-faint);
-  font-size: 9px;
-}
-
-.india-source-date-notice strong {
-  font-weight: 800;
-}
-
-.india-source-tabs a,
-.india-source-tabs > .is-pending {
-  gap: 3px;
-  min-height: 50px;
-  padding: 8px 10px;
-  color: var(--ops-ink-soft);
-  background: transparent;
-  border: 0;
-  border-left: 1px solid var(--ops-line);
-  border-radius: 0;
-}
-
-.india-source-tabs > :first-child {
-  border-left: 0;
-}
-
-.india-source-tabs a:hover {
-  color: var(--ops-blue);
-  background: var(--ops-blue-soft);
-  border-color: #c8d8ef;
-}
-
-.india-source-tabs a.is-active {
-  color: #fff;
-  background: var(--ops-navy-soft);
-  border-color: transparent;
-  box-shadow: inset 0 -3px 0 #4eb7ae;
-}
-
-.india-source-tabs span {
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.india-source-tabs small {
-  font-size: 9px;
-  font-weight: 600;
-  opacity: 1;
-}
-
-.india-source-tabs a:focus-visible {
-  position: relative;
-  z-index: 1;
-  outline: 3px solid var(--ops-blue);
-  outline-offset: -3px;
-}
-
-.india-source-tabs a.is-active:focus-visible {
-  outline-color: #fff;
-}
-
 .india-run-actions {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -838,16 +605,6 @@ select:focus-visible {
   cursor: not-allowed;
   background: #eef1f5;
   border-color: var(--ops-line-strong);
-}
-
-.india-matched-run {
-  display: inline-flex;
-  margin: 10px 2px 0;
-  padding-top: 10px;
-  color: var(--ops-blue);
-  font-size: 10px;
-  font-weight: 700;
-  border-top: 1px solid var(--ops-line);
 }
 
 .india-toolbar {
@@ -2290,10 +2047,6 @@ select:focus-visible {
   .india-product-tabs button:active .india-variable-mark {
     transform: scale(0.96);
   }
-
-  .india-source-guide[open] .india-source-guide__panel {
-    animation: ops-disclosure-in 160ms ease-out both;
-  }
 }
 
 @keyframes ops-disclosure-in {
@@ -2420,7 +2173,6 @@ select:focus-visible {
   }
 
   .india-run-console__heading,
-  .india-source-selection,
   .india-run-actions {
     grid-column: 1;
     grid-row: auto;
@@ -2623,24 +2375,6 @@ select:focus-visible {
 
   .india-run-console__heading > div {
     flex: 1 1 100%;
-  }
-
-  .india-source-guide {
-    position: static;
-  }
-
-  .india-source-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .india-source-tabs a,
-  .india-source-tabs > .is-pending {
-    min-height: 54px;
-    padding: 9px;
-  }
-
-  .india-source-tabs small {
-    font-size: 9px;
   }
 
   .india-run-actions {
@@ -2973,21 +2707,11 @@ select:focus-visible {
     font-size: 34px;
   }
 
-  .india-source-tabs span {
-    font-size: 11px;
-  }
-
   .india-experimental,
   .india-ic-comparison > a {
     max-width: 100%;
     line-height: 1.4;
     white-space: normal;
-  }
-
-  .india-source-date-notice > div {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
   }
 
   .archive-card__actions {
@@ -3056,8 +2780,7 @@ select:focus-visible {
   }
 
   .boot-mark,
-  .india-map-frame .map-tooltip,
-  .india-source-guide[open] .india-source-guide__panel {
+  .india-map-frame .map-tooltip {
     animation: none;
   }
 

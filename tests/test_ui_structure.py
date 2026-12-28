@@ -90,21 +90,15 @@ def test_forecast_uses_ifs_as_main_without_conflating_source_latest_issues() -> 
     assert 'sourceById(index, index.default_source)' in catalog
     assert "if (index.current)" in catalog
     assert "source.id === index.current.source_id" in catalog
-    assert "IFS is the main forecast" in forecast
-    assert "GFS is a secondary proxy" in forecast
     assert 'Latest GFS proxy—not the main forecast' in forecast
-    assert 'candidate.id === index.default_source ? "Main forecast"' in forecast
-    assert '"Secondary proxy"' in forecast
 
 
 def test_initial_condition_sources_present_ifs_first_and_gfs_last() -> None:
     catalog = read("src/lib/catalog.ts")
-    forecast = read("src/pages/forecast.ts")
     archive = read("src/pages/archive.ts")
     outlook = read("src/pages/outlook.ts")
     assert '"ifs",\n  "era5",\n  "gfs",' in catalog
-    assert "INITIAL_CONDITION_SOURCE_DISPLAY_ORDER.filter(" in forecast
-    assert "const displaySources = sourcesForDisplay(index);" in forecast
+    assert "INITIAL_CONDITION_SOURCE_DISPLAY_ORDER.filter(" in read("src/pages/forecast.ts")
     assert "sourcesForDisplay(activeIndex).map((source)" in archive
     assert "sourcesForDisplay(index).map((candidate)" in outlook
 
@@ -209,33 +203,14 @@ def test_team_roster_renders_labelled_groups_of_centred_cards() -> None:
     assert ".team-directory__header span:first-child" not in style
 
 
-def test_forecast_explains_initial_condition_sources_accessibly() -> None:
+def test_forecast_has_no_single_model_source_switcher() -> None:
+    # Removed at the owner's request (28 Dec 2026).
     forecast = read("src/pages/forecast.ts")
-    stylesheet = read("src/styles/operational.css")
-    assert 'class="india-source-guide"' in forecast
-    assert 'id="india-source-guide"' in forecast
-    assert 'aria-describedby="india-source-guide india-source-date-notice"' in forecast
-    assert 'aria-label="Explain IFS, GFS, and ERA5 sources"' in forecast
-    assert "Integrated Forecasting System" in forecast
-    assert "Global Forecast System" in forecast
-    assert "Delayed ECMWF reanalysis reference" in forecast
-    assert "same experimental forecasting system is initialized" in forecast
-    assert ".india-source-guide[open]" in stylesheet
-    assert ".india-source-tabs a:focus-visible" in stylesheet
-    assert "outline-offset: -3px" in stylesheet
-    assert "--ops-ink-faint: #5d6c7e" in stylesheet
-
-
-def test_forecast_explains_that_source_latest_dates_can_differ() -> None:
-    forecast = read("src/pages/forecast.ts")
-    refresh = read("src/styles/operational.css")
-    assert "const preferredIssues = new Map(" in forecast
-    assert "defaultIssueForSource(index, candidate)" in forecast
-    assert 'id="india-source-date-notice"' in forecast
-    assert "Latest validated runs" in forecast
-    assert "Sources update on different dates" in forecast
-    assert "opens its latest run" in forecast
-    assert ".india-source-date-notice" in refresh
+    styles = read("src/styles/main.css") + read("src/styles/operational.css")
+    assert "india-source-" not in forecast + styles
+    assert "india-matched-run" not in forecast + styles
+    assert "Latest validated runs" not in forecast
+    assert "--ops-ink-faint: #5d6c7e" in styles
 
 
 def test_forecast_removes_redundant_instructions_and_metadata() -> None:
@@ -245,7 +220,7 @@ def test_forecast_removes_redundant_instructions_and_metadata() -> None:
     assert "IFS-main" not in forecast
     assert "Main · Experimental IFS initialization" not in forecast
     assert 'class="india-status-grid"' not in forecast
-    assert "Sources and downloads" in forecast
+    assert 'id="india-forecast-details-title">Downloads</h2>' in forecast
     assert "Open forecast PDF" in forecast
     assert "Download PDF" in forecast
     assert "Browse archive" in forecast
@@ -255,7 +230,6 @@ def test_forecast_date_formatter_accepts_full_iso_initializations() -> None:
     forecast = read("src/pages/forecast.ts")
     assert "const calendarDate = isoDate.slice(0, 10);" in forecast
     assert "new Date(`${calendarDate}T12:00:00Z`)" in forecast
-    assert "friendlyDate(preferred.initialization, true)" in forecast
     assert "new Date(`${isoDate}T12:00:00Z`)" not in forecast
 
 

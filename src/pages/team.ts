@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = "s2s.scdlds@ashoka.edu.in";
+const CONTACT_EMAIL = "mailing.scdlds@ifre.org.in";
 
 interface TeamMember {
   name: string;

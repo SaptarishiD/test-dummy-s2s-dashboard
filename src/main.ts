@@ -226,13 +226,9 @@ function shell(): string {
         <strong>About & methods</strong>
         <p>AI Ensemble Model output is summarized as weekly India fields. Anomalies appear only when a seasonally matched model climatology is available.</p>
       </div>
-      <div class="site-footer__section" id="schedule">
-        <strong>Update schedule</strong>
-        <p>Main guidance is targeted every Wednesday, Thursday, Saturday and Sunday after source-data checks. GFS is retained as a secondary proxy, and ERA5 is a delayed reference.</p>
-      </div>
       <div class="site-footer__section" id="limitations">
         <strong>Limitations & contact</strong>
-        <p>Long leads describe broad ensemble tendencies, not local weather. Public contact: <a href="mailto:s2s.scdlds@ashoka.edu.in">s2s.scdlds@ashoka.edu.in</a> · <a href="https://scdlds.ashoka.edu.in/" target="_blank" rel="noreferrer">Centre website ↗</a></p>
+        <p>Long leads describe broad ensemble tendencies, not local weather. Public contact: <a href="mailto:mailing.scdlds@ifre.org.in">mailing.scdlds@ifre.org.in</a> · <a href="https://scdlds.ashoka.edu.in/" target="_blank" rel="noreferrer">Centre website ↗</a></p>
       </div>
     </footer>
   `;

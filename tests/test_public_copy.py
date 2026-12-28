@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_EMAIL = "s2s.scdlds@ashoka.edu.in"
+PUBLIC_EMAIL = "mailing.scdlds@ifre.org.in"
 EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
@@ -36,7 +36,7 @@ def test_shared_footer_has_mail_and_institutional_links() -> None:
     shell = read("src/main.ts")
     assert f'href="mailto:{PUBLIC_EMAIL}"' in shell
     assert "https://scdlds.ashoka.edu.in/" in shell
-    assert "Wednesday, Thursday, Saturday and Sunday" in shell
+    assert "Update schedule" not in shell
     assert "Limitations & contact" in shell
 
 
@@ -182,7 +182,7 @@ def test_team_navigation_groups_faculty_then_researchers() -> None:
     assert "alphabetically by first name" not in team
     assert 'id="team-title">Research contributors</h1>' in team
     assert "Grouped by role: faculty first, then researchers." in team
-    assert "s2s.scdlds@ashoka.edu.in" in team
+    assert "mailing.scdlds@ifre.org.in" in team
     assert 'id="team-contact-title">Talk to the research team</h2>' in team
     assert 'href="mailto:${CONTACT_EMAIL}"' in team
     assert "questions about the forecast, data access, or research" in team

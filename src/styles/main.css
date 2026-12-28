@@ -20,7 +20,6 @@
   --shadow: 0 18px 50px rgb(17 43 55 / 10%);
 }
 
-
 * {
   box-sizing: border-box;
 }
@@ -2978,55 +2977,6 @@ a {
   text-align: right;
 }
 
-.india-source-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.india-source-tabs a,
-.india-source-tabs > .is-pending {
-  display: grid;
-  gap: 3px;
-  min-height: 52px;
-  padding: 10px 12px;
-  color: #4f6079;
-  text-decoration: none;
-  background: #fff;
-  border: 1px solid #d4dce8;
-  border-radius: 3px;
-  transition: 140ms ease;
-}
-
-.india-source-tabs > .is-pending {
-  color: #7a8494;
-  cursor: not-allowed;
-  background: #f0f2f5;
-  border-style: dashed;
-}
-
-.india-source-tabs a:hover {
-  color: #173f8a;
-  border-color: #8ea7d0;
-}
-
-.india-source-tabs a.is-active {
-  color: #fff;
-  background: #173f8a;
-  border-color: #173f8a;
-}
-
-.india-source-tabs span {
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.india-source-tabs small {
-  font-size: 8px;
-  font-weight: 650;
-  opacity: 0.76;
-}
-
 .india-run-actions {
   display: flex;
   flex-wrap: wrap;
@@ -3087,14 +3037,6 @@ a {
   cursor: not-allowed;
   background: #e8edf5;
   border-color: #c6d0df;
-}
-
-.india-matched-run {
-  grid-column: 1 / -1;
-  color: #365d9e;
-  font-size: 9px;
-  font-weight: 750;
-  text-decoration: none;
 }
 
 .india-ic-comparison {
@@ -3708,10 +3650,8 @@ a {
     text-align: left;
   }
 
-  .india-source-tabs,
   .india-date-select,
-  .india-run-actions,
-  .india-matched-run {
+  .india-run-actions {
     grid-column: 1;
   }
 
