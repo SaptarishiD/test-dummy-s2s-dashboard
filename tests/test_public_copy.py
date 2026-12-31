@@ -128,8 +128,8 @@ def test_featured_report_link_targets_a_valid_public_pdf() -> None:
     shell = read("src/main.ts")
     briefing = read("src/pages/briefing.ts")
     report_metadata = read("src/lib/reports.ts")
-    report_path = "reports/s2s-summary-india-2026-12-27.pdf"
-    cover_path = "reports/s2s-summary-india-2026-12-27-cover.png"
+    report_path = "reports/s2s-summary-india-2026-12-30.pdf"
+    cover_path = "reports/s2s-summary-india-2026-12-30-cover.png"
     report = ROOT / "public" / report_path
     cover = ROOT / "public" / cover_path
     assert f'href: "./{report_path}"' in report_metadata
@@ -139,7 +139,7 @@ def test_featured_report_link_targets_a_valid_public_pdf() -> None:
     assert 'type="application/pdf"' in briefing
     assert 'href="${FEATURED_REPORT.href}" download type="application/pdf"' in briefing
     assert 'aria-describedby="briefing-report-fallback"' in briefing
-    assert "27 December 2026 (PDF, 4.3 MB)" in report_metadata
+    assert "30 December 2026 (PDF, 4.3 MB)" in report_metadata
     assert report.read_bytes().startswith(b"%PDF-")
     assert cover.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
@@ -260,7 +260,7 @@ def test_briefing_leads_with_the_issue_and_only_essential_report_facts() -> None
     assert "opens in a new tab" in briefing
     assert 'class="briefing-outlook"' in briefing
     assert "${FEATURED_REPORT.outlook}" in briefing
-    assert "In Week 1, the western Himalaya and the southern Bay of Bengal are likely to be wetter than normal." in read(
+    assert "In Week 1, rainfall is forecast to be close to normal over most of mainland India, with drier than normal conditions near the southern Nicobar Islands." in read(
         "src/lib/reports.ts"
     )
     assert ".briefing-issue-date" in refresh

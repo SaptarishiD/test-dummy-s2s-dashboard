@@ -147,29 +147,46 @@ def test_catalog_rebuild_keeps_current_pointer_on_latest_on_cadence_ifs_issue() 
     assert newer_limited["presentation"]["label"] == "Limited experiment"
 
 
-def test_limited_issue_needs_explicit_release_to_become_current() -> None:
+def test_limited_issue_needs_explicit_release_to_become_current(tmp_path: Path) -> None:
+    # The published IFS PDFs have passed the 56-day window, so this uses copies with stub PDFs.
     index = load(DATA / "index.json")
-    unflagged = copy.deepcopy(index)
     # Isolate the IFS rule: a multi-model issue would otherwise be Current.
-    unflagged["initial_condition_sources"] = [
-        source for source in unflagged["initial_condition_sources"] if source["id"] != "mme"
+    index["initial_condition_sources"] = [
+        source for source in index["initial_condition_sources"] if source["id"] != "mme"
     ]
-    ifs_source = next(
-        source for source in unflagged["initial_condition_sources"] if source["id"] == "ifs"
-    )
-    for item in ifs_source["issues"]:
-        item.pop("limited_current", None)
-    rebuilt = build_catalog(
-        unflagged,
-        PUBLIC,
-        datetime(2026, 8, 9, 0, tzinfo=timezone.utc),
-    )
+    for source in index["initial_condition_sources"]:
+        source["issues"] = [
+            item
+            for item in source["issues"]
+            if source["id"] == "ifs" and item["id"] in {"20261021", "20261028"}
+        ]
+    issues = {
+        item["id"]: item
+        for source in index["initial_condition_sources"]
+        for item in source["issues"]
+    }
+    assert issues["20261021"]["members"] == 100
+    assert issues["20261028"]["members"] == 11
+    assert issues["20261028"]["limited_current"] is True
+    for item in issues.values():
+        forecast = load(DATA / item["forecast"])
+        forecast["issue"]["downloads"] = {"india_pdf": f"downloads/{item['id']}.pdf"}
+        target = tmp_path / "data" / item["forecast"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(forecast), encoding="utf-8")
+        pdf = tmp_path / "downloads" / f"{item['id']}.pdf"
+        pdf.parent.mkdir(exist_ok=True)
+        pdf.write_bytes(b"%PDF-stub")
+        if item.get("regional_outlook"):
+            regional = tmp_path / "data" / item["regional_outlook"]
+            regional.parent.mkdir(parents=True, exist_ok=True)
+            regional.write_bytes((DATA / item["regional_outlook"]).read_bytes())
+    now = datetime(2026, 10, 29, 0, tzinfo=timezone.utc)
+    assert build_catalog(index, tmp_path, now)["current"]["issue_id"] == "20261028"
+    issues["20261028"].pop("limited_current")
+    rebuilt = build_catalog(index, tmp_path, now)
     assert rebuilt["current"]["members"] == 100
-    assert rebuilt["current"]["issue_id"] == max(
-        item["id"]
-        for item in on_cadence(ifs_source["issues"])
-        if item["members"] == 100
-    )
+    assert rebuilt["current"]["issue_id"] == "20261021"
 
 
 def test_next_update_uses_wednesday_thursday_saturday_sunday_utc_cadence() -> None:

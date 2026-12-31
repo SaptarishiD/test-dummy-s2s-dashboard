@@ -323,8 +323,6 @@ def build_catalog(
                 ),
             }
 
-    if not complete_by_source.get(PRIMARY_SOURCE_ID):
-        raise ValueError("no complete 100-member IFS issue; Current is unchanged")
     # Current guidance must sit on the published Wednesday/Thursday/Saturday/Sunday cadence, so an
     # ad-hoc off-cadence run never becomes the pointer that publication validation
     # then rejects.
@@ -336,7 +334,7 @@ def build_catalog(
     ]
     if not on_cadence:
         raise ValueError(
-            "no complete 100-member Wednesday/Thursday/Saturday/Sunday IFS issue; Current is unchanged"
+            "no complete Wednesday/Thursday/Saturday/Sunday IFS or multi-model issue; Current is unchanged"
         )
     current_issue, current_source_id = max(
         on_cadence,
