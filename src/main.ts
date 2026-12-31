@@ -230,6 +230,14 @@ function shell(): string {
         <strong>Limitations & contact</strong>
         <p>Long leads describe broad ensemble tendencies, not local weather. Public contact: <a href="mailto:mailing.scdlds@ifre.org.in">mailing.scdlds@ifre.org.in</a> · <a href="https://scdlds.ashoka.edu.in/" target="_blank" rel="noreferrer">Centre website ↗</a></p>
       </div>
+      <img
+        class="site-footer__logo"
+        src="./brand/vachani-school.webp"
+        alt="Vachani School of Advanced Computing, Ashoka University"
+        width="684"
+        height="192"
+        loading="lazy"
+      />
     </footer>
   `;
 }

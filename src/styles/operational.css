@@ -351,6 +351,17 @@ select:focus-visible {
   color: #8ed8d1;
 }
 
+.site-footer__logo {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(248px, 100%);
+  min-width: 0;
+  height: auto;
+  padding: 6px 10px;
+  background: #fff;
+  border-radius: 6px;
+}
+
 /* Forecast operations workspace */
 
 .india-route {

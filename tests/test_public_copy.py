@@ -38,6 +38,10 @@ def test_shared_footer_has_mail_and_institutional_links() -> None:
     assert "https://scdlds.ashoka.edu.in/" in shell
     assert "Update schedule" not in shell
     assert "Limitations & contact" in shell
+    footer = shell.split('<footer class="site-footer"', 1)[1].split("</footer>", 1)[0]
+    assert 'src="./brand/vachani-school.webp"' in footer
+    assert 'alt="Vachani School of Advanced Computing, Ashoka University"' in footer
+    assert (ROOT / "public/brand/vachani-school.webp").is_file()
 
 
 def test_dated_global_demo_copy_is_consistent() -> None:
